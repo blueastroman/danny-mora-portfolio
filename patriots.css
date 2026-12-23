@@ -6,7 +6,9 @@
 .pats-hero-photo, .pats-gallery figure { margin: 0; overflow: hidden; background: #d5e1e4; }
 .pats-hero-photo img { width: 100%; height: auto; aspect-ratio: 16/8; object-fit: cover; object-position: center 48%; }
 .pats-metrics { background: #17374b; color: #fff; }
-.pats-metrics-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); padding-block: clamp(1.1rem, 2.2vw, 2rem); }
+.pats-metrics-inner { padding-block: clamp(1.1rem, 2.2vw, 2rem); }
+.pats-metrics h2 { margin: 0 0 clamp(.85rem, 1.5vw, 1.25rem); font: 400 clamp(1.15rem, 2vw, 1.6rem)/1.2 var(--font-display); color: #fff; }
+.pats-metrics-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
 .pats-metrics-grid > div { display: grid; gap: .45rem; padding-left: clamp(1rem,3vw,3rem); border-left: 1px solid rgba(255,255,255,.24); }
 .pats-metrics-grid > div:first-child { border: 0; padding-left: 0; }
 .pats-metrics strong { font: 300 clamp(2.7rem, 5.3vw, 5.2rem)/1 var(--font-display); letter-spacing: -.05em; }
@@ -50,7 +52,7 @@
 @media (max-width: 520px) {
   .pats-metrics-grid { gap: .6rem; }
   .pats-metrics-grid > div { padding-left: .65rem; }
-  .pats-metrics strong { font-size: clamp(1.65rem,6.8vw,2.5rem); white-space: nowrap; }
+  .pats-metrics strong { font-size: clamp(2.2rem,9vw,3.2rem); white-space: nowrap; }
   .pats-metrics span { font-size: .72rem; line-height: 1.3; }
   .pats-activation h2, .pats-growth h2 { font-size: clamp(2.3rem,8vw,3rem); }
 }
