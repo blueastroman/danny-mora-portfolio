@@ -2802,3 +2802,17 @@ span.work-index-action {
   .frontpage-portrait { grid-area: 3 / 1; }
   .frontpage-links { grid-area: 3 / 2; grid-template-columns: minmax(0, 1fr); gap: .55rem; }
 }
+
+/* Secondary newspaper pages share the centered, unadorned masthead. */
+.classifieds-page, .editorial-about { --press-accent: var(--accent); }
+.classifieds-page .paper-nameplate, .editorial-about .paper-nameplate {
+  grid-template-columns: minmax(0, 1fr);
+}
+.editorial-about .paper-nameplate > a { font-size: clamp(2.8rem, 4.4vw, 4.3rem); }
+.editorial-about .about-simple { padding-top: clamp(1.8rem, 4vw, 3.5rem); }
+@media (max-width: 760px) {
+  .editorial-about .paper-nameplate > a { font-size: clamp(2.4rem, 11vw, 4.6rem); }
+}
+@media (max-width: 360px) {
+  .editorial-about .paper-nameplate > a { font-size: clamp(1.9rem, 10.8vw, 2.4rem); }
+}
