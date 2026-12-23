@@ -4,111 +4,100 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Work | Daniel Mora</title>
-    <meta
-      name="description"
-      content="Selected work by Daniel Mora across creator strategy, brand marketing, and narrative production."
-    >
+    <meta name="description" content="Selected work by Daniel Mora across creator strategy, brand marketing, and narrative production.">
     <link rel="stylesheet" href="styles.css">
     <script src="script.js" defer></script>
   </head>
   <body class="site-shell work-page">
-    <header class="site-header">
-      <div class="wrapper header-inner">
-        <a class="brand-lockup" href="index.html" aria-label="Daniel Mora home">
-          <span class="brand-name">Daniel Mora</span>
-        </a>
-        <nav class="site-nav" id="site-nav" aria-label="Primary">
-          <a href="index.html">Home</a>
-          <a href="work.html" aria-current="page">Work</a>
-          <a href="about.html">About</a>
-        </nav>
-      </div>
-    </header>
-
-    <main class="page-main" id="main">
+    <main class="page-main classifieds-page" id="main">
       <div class="wrapper">
-        <section class="section-tight work-hero">
-          <div>
-            <h1 class="page-title">Stories built to perform.</h1>
-            <p class="page-intro">
-              Brand storytelling across creator programs, global partnerships, and multi-channel
-              campaigns.
-            </p>
+        <header class="paper-header">
+          <div class="paper-nameplate">
+            <span>New York City</span>
+            <a href="index.html" aria-label="Home">Daniel Mora</a>
+            <span>Marketing and Film</span>
           </div>
-        </section>
+          <nav class="paper-nav" aria-label="Primary">
+            <a href="index.html">Home</a>
+            <a href="work.html" aria-current="page">Work</a>
+            <a href="about.html">About</a>
+          </nav>
+        </header>
 
-        <section class="section work-index" aria-label="Selected work">
-          <article class="work-index-row" id="dirk-partnership">
-            <div class="work-index-number">01</div>
-            <div class="work-index-main">
-              <div class="work-index-label">Brand Ambassador</div>
-              <h2>Dirk Nowitzki Partnership</h2>
-              <p>
-                An ongoing global ambassador partnership since 2024, from the Lufthansa Allegris launch to a new social-led campaign filmed on board from Frankfurt to Austin in 2026.
-              </p>
-            </div>
-            <a class="work-index-action" href="dirk.html">Read case study</a>
-          </article>
+        <header class="classifieds-heading">
+          <h1>Classifieds</h1>
+          <p>Case studies &amp; film archive</p>
+        </header>
 
-          <article class="work-index-row" id="art-of-slowing-down">
-            <span id="creator-program" class="anchor-target" aria-hidden="true"></span>
-            <div class="work-index-number">02</div>
-            <div class="work-index-main">
-              <div class="work-index-label">Creator Campaign</div>
-              <h2>The Art of Slowing Down</h2>
-              <p>A creator-led campaign exploring intentional travel through Lufthansa Allegris Business Class.</p>
-            </div>
-            <a class="work-index-action" href="art-of-slowing-down.html">Read case study</a>
-          </article>
+        <div class="classifieds-columns">
+          <section class="classifieds-column" aria-labelledby="partnerships-heading">
+            <h2 class="classifieds-category" id="partnerships-heading">Brand Partnerships</h2>
+            <article class="classified-ad classified-display" id="dirk-partnership">
+              <a href="dirk.html">
+                <p class="classified-meta">Brand ambassador · Since 2024</p>
+                <h3>Dirk Nowitzki Partnership</h3>
+                <img class="classified-photo classified-photo-dirk" src="assets/dirk/dirk-bed.jpg" alt="" fetchpriority="high">
+                <p class="classified-copy">An ongoing global ambassador partnership, from the Lufthansa Allegris launch to an on-board campaign filmed from Frankfurt to Austin in 2026.</p>
+                <span class="classified-action">Read case study <span aria-hidden="true">↗</span></span>
+              </a>
+            </article>
+            <article class="classified-ad classified-listing" id="patriots">
+              <a href="patriots.html">
+                <p class="classified-meta">Sports partnership · Since 2023</p>
+                <h3>New England Patriots</h3>
+                <img class="classified-inset" src="assets/patriots/lh-patriots-016.webp" alt="" loading="lazy">
+                <p class="classified-copy">A four-year partnership that grew into a full-team charter and transatlantic campaign for the 2026 NFL Munich Game.</p>
+                <span class="classified-action">Read case study <span aria-hidden="true">↗</span></span>
+              </a>
+            </article>
+          </section>
 
-          <article class="work-index-row" id="patriots">
-            <div class="work-index-number">03</div>
-            <div class="work-index-main">
-              <div class="work-index-label">Sports Partnership</div>
-              <h2>New England Patriots</h2>
-              <p>
-                In its fourth year, the ongoing partnership with the six-time Super Bowl champions expanded to a full-team charter and transatlantic campaign for the 2026 NFL Munich Game.
-              </p>
-            </div>
-            <a class="work-index-action" href="patriots.html">Read case study</a>
-          </article>
+          <section class="classifieds-column" aria-labelledby="campaigns-heading">
+            <h2 class="classifieds-category" id="campaigns-heading">Marketing Campaigns</h2>
+            <article class="classified-ad classified-display" id="art-of-slowing-down">
+              <span id="creator-program" class="anchor-target" aria-hidden="true"></span>
+              <a href="art-of-slowing-down.html">
+                <p class="classified-meta">Creator campaign · 2026</p>
+                <h3>The Art of Slowing Down</h3>
+                <img class="classified-photo" src="assets/slowing-down/campaign-stills.png" alt="" loading="eager">
+                <p class="classified-copy">Three creators explore intentional travel through Lufthansa Allegris Business Class, generating 8.3 million campaign impressions.</p>
+                <span class="classified-action">Read case study <span aria-hidden="true">↗</span></span>
+              </a>
+            </article>
+            <article class="classified-ad classified-listing classified-text-ad" id="disney">
+              <a href="disney.html">
+                <p class="classified-meta">Entertainment partnership · 2023</p>
+                <h3>Disney's <em>Wish</em></h3>
+                <img class="classified-inset classified-inset-wish" src="assets/disney/wish-campaign.jpg" alt="" loading="lazy">
+                <p class="classified-copy">A co-created film launch campaign connecting the story of Disney’s <em>Wish</em> with the destinations that inspired it.</p>
+                <span class="classified-action">Read case study <span aria-hidden="true">↗</span></span>
+              </a>
+            </article>
+          </section>
 
-          <article class="work-index-row" id="disney">
-            <div class="work-index-number">04</div>
-            <div class="work-index-main">
-              <div class="work-index-label">Entertainment Partnership</div>
-              <h2>Disney's Wish</h2>
-              <p>
-                Selected entertainment partnership work connecting Lufthansa with Disney
-                storytelling, audiences, and cultural moments.
-              </p>
-            </div>
-            <a class="work-index-action" href="disney.html">Read case study</a>
-          </article>
-
-          <article class="work-index-row" id="film">
-            <span id="brand-new-world" class="anchor-target" aria-hidden="true"></span>
-            <div class="work-index-number">05</div>
-            <div class="work-index-main">
-              <div class="work-index-label">Before Lufthansa</div>
-              <h2>Film Background</h2>
-              <p>
-                Short films, documentaries, purpose films, and visual effects work, including
-                projects for Brand New World Studios and Emory University.
-              </p>
-            </div>
-            <a class="work-index-action" href="film.html">Film credits &amp; archive</a>
-          </article>
-          <article class="work-index-row" id="purpose-films">
-            <div class="work-index-number">06</div>
-            <div class="work-index-main">
-              <div class="work-index-label">Branded Film · Brand New World Studios</div>
-              <h2>Purpose Films</h2>
-              <p>Films about Oprah Winfrey, Little Miss Flint, Milton Hershey, and the Salvation Army.</p>
-            </div>
-            <a class="work-index-action" href="client-work.html">View the films</a>
-          </article>
-        </section>
+          <section class="classifieds-column" aria-labelledby="film-heading">
+            <h2 class="classifieds-category" id="film-heading">Film &amp; Production</h2>
+            <article class="classified-ad classified-display" id="film">
+              <span id="brand-new-world" class="anchor-target" aria-hidden="true"></span>
+              <a href="film.html">
+                <p class="classified-meta">Before Lufthansa</p>
+                <h3>Film Background</h3>
+                <img class="classified-photo" src="assets/film/happiness-machine.png" alt="" loading="eager">
+                <p class="classified-copy">Short films, documentaries, and visual effects work, including projects for Emory University.</p>
+                <span class="classified-action">Film credits &amp; archive <span aria-hidden="true">↗</span></span>
+              </a>
+            </article>
+            <article class="classified-ad classified-listing" id="purpose-films">
+              <a href="client-work.html">
+                <p class="classified-meta">Brand New World Studios</p>
+                <h3>Purpose Films</h3>
+                <img class="classified-inset" src="assets/purpose/hershey-thumbnail.jpg" alt="" loading="lazy">
+                <p class="classified-copy">Four short films about Milton Hershey, Oprah Winfrey, The Salvation Army and Little Miss Flint.</p>
+                <span class="classified-action">View the films <span aria-hidden="true">↗</span></span>
+              </a>
+            </article>
+          </section>
+        </div>
       </div>
     </main>
     <footer class="site-footer">

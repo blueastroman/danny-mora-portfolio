@@ -25,6 +25,12 @@ content:
       - name: profile_company
         label: Company
         type: string
+      - name: profile_headline
+        label: Homepage introduction headline
+        type: string
+      - name: profile_intro
+        label: Homepage introduction
+        type: text
       - name: profile_bio
         label: Short biography
         type: text
@@ -67,3 +73,22 @@ content:
       - name: endnote
         label: Bottom note
         type: string
+
+      - name: lead_kicker
+        label: Lead story category
+        type: string
+      - name: lead_followup
+        label: 2026 follow-up
+        type: text
+      - name: disney_headline
+        label: Disney headline
+        type: string
+      - name: disney_deck
+        label: Disney story sentence
+        type: text
+      - name: purpose_headline
+        label: Purpose films headline
+        type: string
+      - name: purpose_deck
+        label: Purpose films sentence
+        type: text

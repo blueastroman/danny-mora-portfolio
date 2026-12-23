@@ -8,7 +8,7 @@ updateNavState();
 window.addEventListener("scroll", updateNavState, { passive: true });
 
 if (document.querySelector("[data-cms]")) {
-  fetch("content/homepage.json")
+  fetch("content/homepage.json", { cache: "no-store" })
     .then((response) => {
       if (!response.ok) throw new Error("Homepage copy could not be loaded.");
       return response.json();

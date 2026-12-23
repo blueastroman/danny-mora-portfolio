@@ -2,3 +2,6 @@
 .vercel
 *.log
 Influencer
+
+# Temporary Library downloads
+library-read-*/

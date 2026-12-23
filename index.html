@@ -9,16 +9,15 @@
       content="Daniel Mora is a marketing manager and filmmaker who brings a director's instinct to creator programs, brand strategy, and campaign work at Lufthansa."
     >
     <link rel="stylesheet" href="styles.css">
-    <script src="script.js" defer></script>
+    <script src="script.js?v=20261223-home" defer></script>
   </head>
   <body class="site-shell home-page">
     <main class="page-main newspaper-home" id="main">
       <div class="wrapper">
         <header class="paper-header">
           <div class="paper-nameplate">
-            <span data-cms="location">New York City</span>
             <a href="index.html" aria-label="Home">Daniel Mora</a>
-            <span data-cms="masthead_tagline">Marketing and Film</span>
+            <p class="paper-masthead-position"><span data-cms="profile_title">Brand Partnerships &amp; Influencer Marketing Manager</span> <span class="paper-masthead-company">at <span data-cms="profile_company">Lufthansa Group</span></span></p>
           </div>
           <nav class="paper-nav" aria-label="Primary">
             <a href="index.html" aria-current="page">Home</a>
@@ -27,86 +26,35 @@
           </nav>
         </header>
 
-        <div class="paper-byline">
-          <div class="paper-byline-identity">
-            <img src="Daniel_Mora_2024-06-14_REVISED.jpg" alt="" width="44" height="44">
-            <span><span data-cms="profile_title">Brand Partnerships &amp; Influencer Marketing Manager</span> · <span data-cms="profile_company">Lufthansa Group</span></span>
-          </div>
-          <a class="press-link" href="about.html">About me <span aria-hidden="true">↗</span></a>
-        </div>
-
-        <section class="paper-edition" aria-label="Featured campaigns">
-          <article class="paper-story paper-story-lead">
-            <p class="paper-dateline" data-cms="lead_kicker">Brand ambassador · Since 2024</p>
-            <h1 class="paper-lead-headline">
-              <a href="dirk.html"><span data-cms="lead_headline_1">He’s 7 feet tall.</span><br><em data-cms="lead_headline_2">The bed is 7 feet 2.</em></a>
-            </h1>
-            <a class="paper-story-photo paper-lead-photo" href="dirk.html" tabindex="-1" aria-hidden="true">
-              <img src="assets/dirk/dirk-bed.jpg" alt="" fetchpriority="high">
-            </a>
-            <p class="paper-story-deck" data-cms="lead_deck">Dirk Nowitzki’s ongoing Lufthansa Allegris partnership began in 2024. In 2026, a flight from Frankfurt to Austin became the setting for a new social campaign, editorial feature and newsletter.</p>
-            <a class="press-link" href="dirk.html">Read the case study <span aria-hidden="true">↗</span></a>
-            <div class="paper-story-followup">
-              <img src="assets/dirk/dirk-2026-insights.jpg" alt="Dirk Nowitzki relaxing in his Allegris Business Class seat" loading="lazy">
-              <div>
-                <h2><a href="dirk.html#dirk-renewal-title">Frankfurt to Austin</a></h2>
-                <p data-cms="lead_followup">Onboard footage and photography brought Dirk’s own experience of Allegris to Instagram and Lufthansa’s editorial and CRM channels.</p>
-              </div>
+        <section class="frontpage-profile" aria-labelledby="frontpage-title">
+          <div class="frontpage-profile-copy">
+            <h1 id="frontpage-title" data-cms="profile_headline">A filmmaker’s approach to marketing.</h1>
+            <p data-cms="profile_intro">My background in film shapes how I decide what a brand has to say and who should tell the story. At Lufthansa, I put that approach to work across creator campaigns and global partnerships.</p>
+            <div class="frontpage-links">
+              <a class="press-link" href="work.html">Explore my work <span aria-hidden="true">↗</span></a>
+              <a class="press-link" href="about.html">About me <span aria-hidden="true">↗</span></a>
             </div>
-          </article>
-
-          <div class="paper-news-column">
-            <article class="paper-story paper-story-feature">
-              <p class="paper-dateline" data-cms="creator_kicker">Creator campaign · 2026</p>
-              <h2><a href="art-of-slowing-down.html" data-cms="creator_headline">The Art of Slowing Down</a></h2>
-              <a class="paper-story-photo" href="art-of-slowing-down.html" tabindex="-1" aria-hidden="true">
-                <img src="assets/slowing-down/campaign-stills.png" alt="" loading="eager">
-              </a>
-              <p class="paper-story-deck" data-cms="creator_deck">Three creators explore intentional travel through Lufthansa Allegris, generating 8.3 million impressions across the campaign.</p>
-              <a class="press-link" href="art-of-slowing-down.html">Read the case study <span aria-hidden="true">↗</span></a>
-            </article>
-
-            <article class="paper-story paper-story-feature">
-              <p class="paper-dateline" data-cms="patriots_kicker">Sports partnership · Since 2023</p>
-              <h2><a href="patriots.html"><span data-cms="patriots_headline_1">New England,</span> <span data-cms="patriots_headline_2">meet Germany.</span></a></h2>
-              <a class="paper-story-photo paper-patriots-photo" href="patriots.html" tabindex="-1" aria-hidden="true">
-                <img src="assets/patriots/lh-patriots-016.webp" alt="" loading="eager">
-              </a>
-              <p class="paper-story-deck" data-cms="patriots_deck">In its fourth year, the ongoing Patriots partnership expanded to a full-team charter and fan campaign for the 2026 NFL Munich Game.</p>
-              <a class="press-link" href="patriots.html">Read the case study <span aria-hidden="true">↗</span></a>
-            </article>
           </div>
+          <figure class="frontpage-portrait">
+            <img src="Daniel_Mora_2024-06-14_REVISED.jpg" alt="Daniel Mora" fetchpriority="high">
+          </figure>
         </section>
 
-        <section class="paper-archive" aria-labelledby="archive-title">
+        <section class="frontpage-feature" aria-labelledby="featured-title">
           <div class="paper-section-heading">
-            <h2 id="archive-title">From the archive</h2>
-            <a class="press-link" href="work.html">All work <span aria-hidden="true">↗</span></a>
+            <h2 id="featured-title">Featured campaign: Dirk Nowitzki Brand Ambassador</h2>
           </div>
-          <div class="paper-archive-grid">
-            <article class="paper-story paper-brief">
-              <p class="paper-dateline">Entertainment partnership · 2023</p>
-              <h3><a href="disney.html" data-cms="disney_headline">Wish, with a way there.</a></h3>
-              <p data-cms="disney_deck">Lufthansa and Disney brought the film’s world into real life through a co-created launch campaign.</p>
-              <a class="press-link" href="disney.html">Read the case study <span aria-hidden="true">↗</span></a>
-            </article>
-            <article class="paper-story paper-brief">
-              <p class="paper-dateline">Brand New World Studios</p>
-              <h3><a href="client-work.html" data-cms="purpose_headline">Purpose films</a></h3>
-              <p data-cms="purpose_deck">Four short films exploring the stories behind Milton Hershey, Oprah Winfrey, The Salvation Army and Little Miss Flint.</p>
-              <a class="press-link" href="client-work.html">Watch the films <span aria-hidden="true">↗</span></a>
-            </article>
-            <article class="paper-story paper-brief paper-film-brief">
-              <a class="paper-story-photo" href="film.html" tabindex="-1" aria-hidden="true">
-                <img src="assets/film/happiness-machine.png" alt="" loading="lazy">
-              </a>
-              <div>
-                <p class="paper-dateline" data-cms="film_kicker">Personal work</p>
-                <h3><a href="film.html"><span data-cms="film_headline_1">Before the briefs,</span> <span data-cms="film_headline_2">there were scripts.</span></a></h3>
-                <a class="press-link" href="film.html">Film archive <span aria-hidden="true">↗</span></a>
-              </div>
-            </article>
-          </div>
+          <article class="frontpage-feature-story">
+            <a class="paper-story-photo frontpage-feature-photo" href="dirk.html" tabindex="-1" aria-hidden="true">
+              <img src="assets/dirk/dirk-bed.jpg" alt="" loading="eager">
+            </a>
+            <div class="frontpage-feature-copy">
+              <p class="paper-dateline" data-cms="lead_kicker">Partnership since 2024</p>
+              <h3 class="paper-lead-headline"><a href="dirk.html"><span data-cms="lead_headline_1">He’s 7 feet tall.</span><br><em data-cms="lead_headline_2">The bed is 7 feet 2.</em></a></h3>
+              <p class="paper-story-deck" data-cms="lead_deck">A 2024 call from Dirk Nowitzki’s team led to an ongoing global ambassador partnership built around the Lufthansa Allegris extra-long bed.</p>
+              <a class="press-link" href="dirk.html">Read the case study <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
         </section>
       </div>
     </main>
