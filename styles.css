@@ -569,12 +569,6 @@ select {
   object-position: center 10%;
 }
 
-.press-ad-image-lead picture {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
 .press-front-page .press-headline {
   font-size: clamp(3.1rem, 5.1vw, 6.1rem);
   letter-spacing: -0.045em;
@@ -1869,7 +1863,7 @@ span.work-index-action {
   }
 
   .press-ad-image-lead img {
-    object-position: center 22%;
+    object-position: 70% center;
   }
 
   .press-front-page .press-ad-footer {
