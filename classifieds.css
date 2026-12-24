@@ -164,11 +164,11 @@
 #disney h3 { font-style: italic; font-weight: 400; }
 #disney .classified-inset-wish {
   float: right;
-  width: 39%;
+  width: 37%;
   aspect-ratio: 1/1;
   object-fit: cover;
   object-position: center;
-  margin: 0 0 .35rem .6rem;
+  margin: 0 0 0 .6rem;
   border: 1px solid var(--ink);
 }
 
@@ -183,3 +183,12 @@
   .classified-result strong { font-size: clamp(2.2rem, 8vw, 2.8rem); }
   .classified-ad .classified-action { min-height: 44px; font-size: .8rem; }
 }
+
+/* Fit the campaign headline to the actual ad column, including narrow layouts. */
+#art-of-slowing-down { container-type: inline-size; }
+#art-of-slowing-down h3 {
+  font-size: clamp(1rem, 7.9cqi, 2.15rem);
+  white-space: nowrap;
+  text-wrap: nowrap;
+}
+#disney h3 { font-size: clamp(1.2rem, 1.75vw, 1.75rem); }
