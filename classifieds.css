@@ -1,103 +1,119 @@
-/* Display advertising, inspired by a printed classifieds sheet. */
+/* Display advertising: a sheet of individual, typeset campaign ads. */
 .classifieds-columns {
   --display-ink: #223b51;
   align-items: start;
+  gap: clamp(.8rem, 1.5vw, 1.2rem);
+  padding-top: .65rem;
+  padding-bottom: .85rem;
 }
 .classifieds-column {
   display: flex;
   flex-direction: column;
+  gap: .5rem;
+  padding-inline: 0;
+  border: 0;
 }
+.classifieds-column + .classifieds-column { border-left: 0; }
 .classified-display { flex: none; }
 .classified-display h3 { min-height: 0; }
-.classified-ad > a { height: auto; }
-.classifieds-listings { gap: .65rem; }
+.classified-ad > a { height: auto; padding: .65rem; }
+.classifieds-listings { gap: .5rem; }
+.classified-ad .classified-meta { margin: 0 0 .3rem; }
+.classified-ad h3 { text-wrap: pretty; line-height: 1.04; margin: 0 0 .45rem; }
+.classified-ad .classified-copy { margin: 0 0 .4rem; line-height: 1.35; }
+.classified-ad .classified-photo { aspect-ratio: 2.12 / 1; margin-bottom: .45rem; }
+.classified-display > a { gap: .4rem; }
+.classified-display > a > :is(.classified-meta, h3, .classified-copy, .classified-photo, .classified-result, .classified-proof, .classified-action) { margin: 0; }
+.classified-ad .classified-action {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  justify-content: space-between;
+  min-height: 32px;
+  padding: .3rem .55rem;
+  margin-top: .15rem;
+  border: 1px solid currentColor;
+  font-size: .74rem;
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: left;
+  transition: color .15s ease, background .15s ease, border-color .15s ease;
+}
+.classified-ad > a:hover .classified-action,
+.classified-ad > a:focus-visible .classified-action {
+  background: var(--display-ink);
+  color: #fffdf7;
+  border-color: var(--display-ink);
+}
+.classified-result, .classified-proof {
+  clear: both;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .2rem .65rem;
+  margin: .4rem 0 .4rem;
+  padding: .3rem 0;
+  border-block: 1px solid currentColor;
+}
+.classified-result strong {
+  font: 700 clamp(2.05rem, 3.2vw, 3rem)/1 var(--font-display);
+  letter-spacing: -.015em;
+  white-space: nowrap;
+}
+.classified-result > span, .classified-proof > span {
+  font: 400 .68rem/1.4 var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+.classified-proof { flex-direction: column; gap: .18rem; }
+.classified-proof strong { font: italic 400 1.2rem/1.15 var(--font-display); }
 
-/* Dirk: the traditional, typeset display advertisement. */
+/* Dirk: traditional luxury display advertising. */
 #dirk-partnership {
   border: 4px double var(--display-ink);
   color: var(--display-ink);
   background: #faf9f5;
 }
-#dirk-partnership > a { text-align: center; padding: .7rem; }
+#dirk-partnership > a { text-align: left; }
 #dirk-partnership .classified-meta {
   border-bottom: 1px solid currentColor;
-  padding-bottom: .35rem;
+  padding-bottom: .25rem;
   color: inherit;
-  letter-spacing: .1em;
 }
-#dirk-partnership h3 {
-  line-height: .98;
-  margin: .4rem 0 .65rem;
-}
-#dirk-partnership .classified-name {
-  display: block;
-  font-weight: 700;
-  font-size: clamp(1.65rem, 2.9vw, 2.75rem);
-  text-transform: uppercase;
-  letter-spacing: -.045em;
-}
-#dirk-partnership .classified-subline {
-  display: block;
-  margin-top: .28rem;
-  font-size: .49em;
-  font-weight: 400;
-  text-transform: uppercase;
-  letter-spacing: .25em;
-}
+#dirk-partnership h3 { font-weight: 400; font-size: clamp(1.9rem, 2.9vw, 2.8rem); }
 #dirk-partnership .classified-photo {
-  aspect-ratio: 2.12 / 1;
+  aspect-ratio: 1440 / 617;
   border: 1px solid currentColor;
+  object-position: center;
 }
 #dirk-partnership .classified-copy { color: var(--ink); }
-#dirk-partnership .classified-action { align-self: center; }
+#dirk-partnership .classified-action { align-self: flex-start; }
 
-/* Slowing Down: a reversed-ink, photographic display ad. */
+/* Three stories in reverse ink, like a premium color print ad. */
 #art-of-slowing-down {
   border: 1px solid var(--display-ink);
   background: var(--display-ink);
   color: #fffdf7;
 }
-#art-of-slowing-down > a { padding: .8rem; }
 #art-of-slowing-down > a:hover,
-#art-of-slowing-down > a:focus-visible {
-  background: #2b4860;
-}
-#art-of-slowing-down .classified-meta {
-  color: #e4e8e8;
-  letter-spacing: .1em;
-}
+#art-of-slowing-down > a:focus-visible { background: #2b4860; }
+#art-of-slowing-down .classified-meta { color: #e4e8e8; }
 #art-of-slowing-down .editorial-star-target::after { color: #f1d699; }
 #art-of-slowing-down h3 {
-  font: italic 400 clamp(1.7rem, 2.7vw, 2.5rem)/1.02 var(--font-display);
+  font: italic 400 clamp(1.85rem, 2.7vw, 2.6rem)/1.04 var(--font-display);
   color: inherit;
-  margin-bottom: .6rem;
 }
 #art-of-slowing-down .classified-photo {
   aspect-ratio: 2.3 / 1;
   border: 1px solid rgba(255,255,255,.75);
 }
-#art-of-slowing-down .classified-copy { margin-bottom: .5rem; }
-#art-of-slowing-down .classified-result {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: .28rem .7rem;
-  padding-block: .45rem;
-  border-block: 1px solid rgba(255,255,255,.45);
-  margin: .2rem 0 .65rem;
-}
-#art-of-slowing-down .classified-result strong {
-  font: 700 clamp(1.6rem, 3.2vw, 2.65rem)/1 var(--font-display);
-  --editorial-marker: rgba(243,211,98,.23);
-}
-#art-of-slowing-down .classified-result > span {
-  font: 400 .68rem/1.2 var(--font-sans);
-  text-transform: uppercase;
-  letter-spacing: .05em;
-}
-#art-of-slowing-down .classified-action { color: #fffdf7; }
+#art-of-slowing-down .classified-result { border-color: rgba(255,255,255,.45); }
+#art-of-slowing-down .classified-result strong { --editorial-marker: rgba(243,211,98,.23); }
+#art-of-slowing-down .classified-action { color: #fffdf7; align-self: flex-start; }
+#art-of-slowing-down > a:hover .classified-action,
+#art-of-slowing-down > a:focus-visible .classified-action { color: var(--display-ink); background: #fffdf7; }
 
-/* Patriots: a bolder sports listing, with a left-hand photograph. */
+/* Sports-page display with a large photograph and a scoreboard-style result. */
 #patriots {
   border: 1px solid var(--display-ink);
   border-top: 4px solid var(--display-ink);
@@ -108,34 +124,62 @@
   color: var(--display-ink);
   font-family: var(--font-sans);
   font-weight: 900;
-  font-size: clamp(1.25rem, 2.15vw, 2rem);
-  line-height: .95;
+  font-size: clamp(1.4rem, 2.4vw, 2.15rem);
+  line-height: 1.02;
   text-transform: uppercase;
-  letter-spacing: -.055em;
-  margin-block: .25rem .65rem;
 }
-#patriots h3 > span { display: block; font-size: .63em; letter-spacing: .03em; margin-bottom: .12rem; }
-#patriots .classified-inset {
-  float: left;
-  width: 38%;
-  aspect-ratio: 1 / 1;
-  margin: .03rem .65rem .25rem 0;
-}
-#patriots .classified-action { clear: both; }
+#patriots .classified-photo { aspect-ratio: 2/1; object-position: center 48%; }
+#patriots .classified-result { color: var(--display-ink); }
+#patriots .classified-result strong { font-family: var(--font-sans); font-weight: 700; }
 
-/* Archive listings remain quieter and single ruled. */
-#film,
-#creator-program,
-#disney { border: 1px solid var(--ink); }
+/* Travel listing with its own ticket-like action. */
+#destination-partnerships { border: 3px double #355864; }
+#destination-partnerships h3 { color: #355864; font-style: italic; font-weight: 400; }
+#destination-partnerships .classified-photo { aspect-ratio: 2.55/1; }
+#destination-partnerships .classified-action { border-style: dashed; color: #355864; }
+#destination-partnerships > a:hover .classified-action,
+#destination-partnerships > a:focus-visible .classified-action { background: #355864; color: #fffdf7; border-color: #355864; }
+
+/* An assertive, compact creator program advertisement. */
+#creator-program { background: #e5e9e7; border: 1px solid #39534e; }
+#creator-program h3 { color: #233f39; }
+#creator-program .creator-ad-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .62fr); gap: .65rem; align-items: start; margin-bottom: 0; }
+#creator-program .creator-ad-story { min-width: 0; }
+#creator-program .creator-ad-photo { width: 100%; aspect-ratio: 3/4; object-position: center 47%; margin: 0; border: 1px solid #39534e; }
+#creator-program .classified-copy { margin: 0; }
+#creator-program .classified-result { color: #233f39; clear: none; flex-direction: column; align-items: flex-start; gap: .15rem; margin: .5rem 0 0; padding: .4rem 0 0; border-bottom: 0; }
+#creator-program .classified-result > span { line-height: 1.25; }
+#creator-program .classified-action { color: #233f39; margin-top: .55rem; }
+#creator-program > a:hover .classified-action,
+#creator-program > a:focus-visible .classified-action { background: #233f39; color: #fffdf7; border-color: #233f39; }
+
+/* Film ads: an archive display, a documentary listing and a cinema promotion. */
+#film, #purpose-films, #disney { border: 1px solid var(--ink); }
 #film h3 { font-weight: 700; }
-#film .classified-photo { aspect-ratio: 2.7 / 1; }
-#creator-program h3, #disney h3 { font-weight: 700; }
+#film .classified-photo { aspect-ratio: 2.7/1; }
+#film .classified-action { align-self: flex-start; }
+#purpose-films h3 { font-weight: 400; font-style: italic; }
+#purpose-films .classified-inset { width: 36%; aspect-ratio: 1.25/1; margin: 0 0 .35rem .55rem; }
+#disney { background: transparent; color: var(--ink); }
+#disney h3 { font-style: italic; font-weight: 400; }
+#disney .classified-inset-wish {
+  float: right;
+  width: 39%;
+  aspect-ratio: 1/1;
+  object-fit: cover;
+  object-position: center;
+  margin: 0 0 .35rem .6rem;
+  border: 1px solid var(--ink);
+}
+
 @media (min-width: 761px) {
   .classifieds-columns { grid-template-rows: auto; }
   .classifieds-column { grid-row: auto; grid-template-rows: none; }
 }
 @media (max-width: 760px) {
-  #dirk-partnership .classified-name { font-size: clamp(1.65rem, 7.5vw, 2.65rem); }
-  #art-of-slowing-down h3 { font-size: 2.1rem; }
+  .classifieds-columns { padding-top: .65rem; gap: .8rem; }
+  #dirk-partnership h3, #art-of-slowing-down h3 { font-size: clamp(1.9rem, 7.5vw, 2.65rem); }
   #patriots h3 { font-size: 1.85rem; }
+  .classified-result strong { font-size: clamp(2.2rem, 8vw, 2.8rem); }
+  .classified-ad .classified-action { min-height: 44px; font-size: .8rem; }
 }

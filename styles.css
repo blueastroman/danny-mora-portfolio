@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap");
 
 :root {
   --paper: #f7f7f7;
@@ -19,7 +19,7 @@
   --section-y: 9rem;
   --section-y-tight: 6rem;
   --font-display: Georgia, "Times New Roman", serif;
-  --font-sans: "Inter", sans-serif;
+  --font-sans: "Inter", Arial, sans-serif;
 }
 
 *,
@@ -36,11 +36,9 @@ body {
   margin: 0;
   min-height: 100vh;
   background-color: var(--paper);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)' opacity='.045'/%3E%3C/svg%3E");
-  background-size: 180px 180px;
   color: var(--ink);
   font-family: var(--font-sans);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.6;
   font-kerning: normal;
   -webkit-font-smoothing: antialiased;

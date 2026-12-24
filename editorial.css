@@ -171,13 +171,32 @@ a:focus-visible .editorial-highlight {
   }
 }
 
-/* Real newsprint fibers across the newspaper pages, including the printed ads.
-   Multiply keeps the typography sharp and doesn't intercept any interactions. */
-:is(.home-page, .work-page, .about-page) {
+/* Shared editorial design system. Page styles define layout, this layer defines type,
+   rhythm and paper across the entire portfolio. Load last on every page. */
+:root {
+  --editorial-title: clamp(2.5rem, 5.2vw, 4.8rem);
+  --editorial-heading: clamp(1.85rem, 3.4vw, 3rem);
+  --editorial-subhead: clamp(1.35rem, 2.1vw, 1.95rem);
+  --editorial-deck: clamp(1.06rem, 1.6vw, 1.3rem);
+  --editorial-section: clamp(1.5rem, 3vw, 2.75rem);
+  --editorial-tracking: .075em;
+  --editorial-rule: rgba(22, 20, 18, .35);
+  --editorial-panel: #e9edef;
+  --radius: 0;
+}
+
+body.site-shell {
   position: relative;
   isolation: isolate;
+  background-color: var(--paper);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: 1.6;
 }
-:is(.home-page, .work-page, .about-page)::after {
+
+/* The original real newsprint fibers, including printed photographs and ads. */
+body.site-shell::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -188,8 +207,160 @@ a:focus-visible .editorial-highlight {
   mix-blend-mode: multiply;
   opacity: .47;
 }
-@media (max-width: 760px) {
-  :is(.home-page, .work-page, .about-page)::after {
-    background-size: 1050px auto;
+
+/* Georgia headlines, Inter text and captions. Keep the intentionally designed
+   classified display ads and handwritten proofreader annotations distinct. */
+.site-shell h1, .site-shell h2, .site-shell h3 {
+  font-kerning: normal;
+}
+.site-shell main :is(h1, h2, h3):not(.classifieds-category) {
+  letter-spacing: normal;
+}
+.site-shell:not(.home-page, .work-page, .about-page) main h1 {
+  font-family: var(--font-display);
+  font-size: var(--editorial-title);
+  font-weight: 400;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+.site-shell:not(.home-page, .work-page, .about-page) main h2 {
+  font-family: var(--font-display);
+  font-size: var(--editorial-heading);
+  font-weight: 400;
+  line-height: 1.1;
+  text-wrap: pretty;
+}
+.site-shell:not(.home-page, .work-page, .about-page) main h3 {
+  font-family: var(--font-display);
+  font-size: var(--editorial-subhead);
+  font-weight: 400;
+  line-height: 1.15;
+}
+.site-shell :is(.press-kicker, .cs-dateline, .slow-label, .destination-label,
+  .paper-dateline, .classified-meta, .classifieds-category, .slow-film-location,
+  .archive-project-label) {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: .73rem;
+  letter-spacing: var(--editorial-tracking);
+  line-height: 1.4;
+}
+.site-shell :is(.dirk-subtitle, .slow-deck, .pats-hero-deck, .destination-deck,
+  .film-hero .page-intro, .purpose-hero .page-intro) {
+  font-family: var(--font-display);
+  font-size: var(--editorial-deck);
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: normal;
+  color: var(--ink);
+}
+.site-shell :is(.slow-copy, .pats-copy, .destination-copy, .dirk-story-copy,
+  .dirk-renewal-copy, .disney-story-copy, .disney-activation) p:not([class]) {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+.site-shell :is(.pats-metrics strong, .slow-metrics-grid strong, .slow-insight-number) {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 4.7vw, 4.6rem);
+  font-weight: 400;
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: normal;
+  line-height: 1.05;
+}
+.site-shell:not(.home-page, .work-page, .about-page) main :is(.slow-metrics h2, .pats-metrics h2) {
+  font-size: clamp(1.45rem, 2.6vw, 2.35rem);
+}
+.site-shell.patriots-page main .pats-hero h1 {
+  font-size: clamp(2.4rem, 4.35vw, 4.1rem);
+  white-space: nowrap;
+  text-wrap: nowrap;
+}
+.site-shell.purpose-page main .purpose-film h2 {
+  font-size: clamp(1.65rem, 2.5vw, 2.3rem);
+}
+.site-shell .about-simple-copy {
+  font-size: clamp(1.05rem, 1.25vw, 1.18rem);
+  line-height: 1.65;
+}
+.site-shell .dirk-editorial-copy .section-title {
+  font-size: var(--editorial-subhead);
+}
+
+/* One shared reading grid for interior pages; main newspaper masthead remains larger. */
+.site-shell:not(.home-page, .work-page, .about-page) {
+  --content-max: 80rem;
+}
+.site-shell :is(.classifieds-page, .editorial-about) .paper-nameplate > a {
+  font-size: clamp(3rem, 6vw, 5.4rem);
+}
+.site-shell .site-header {
+  border-bottom: 1px solid var(--editorial-rule);
+  background: var(--paper);
+}
+.site-shell .site-header .brand-name {
+  font-family: var(--font-display);
+  font-size: 1.24rem;
+  font-weight: 400;
+  letter-spacing: normal;
+}
+.site-shell .site-nav a {
+  font-family: var(--font-sans);
+  font-size: .76rem;
+  letter-spacing: var(--editorial-tracking);
+  text-transform: uppercase;
+}
+.site-shell .site-header.solid {
+  background: var(--paper);
+}
+.site-shell .site-footer { border-top: 1px solid var(--editorial-rule); }
+.site-shell :is(.slow-films, .destination-partners) { background: var(--editorial-panel); }
+.site-shell :is(.slow-story, .destination-strategy, .destination-examples,
+  .pats-activation, .pats-growth, .film-credit-section, .film-award, .disney-body) {
+  padding-block: var(--editorial-section);
+}
+.site-shell :is(.destination-strategy, .pats-growth, .disney-body) {
+  border-top: 4px double var(--ink);
+}
+.site-shell :is(.slow-story, .film-credit-section, .film-award) {
+  border-top-color: var(--editorial-rule);
+}
+.disney-page .dirk-hero.section-tight {
+  padding-block: var(--editorial-section);
+}
+.disney-page .dirk-title { white-space: normal; }
+
+/* Intentional contrasting typography on the printed sports and brand ads. */
+#patriots h3 { letter-spacing: -.025em; }
+#dirk-partnership .classified-name { letter-spacing: -.015em; }
+#dirk-partnership .classified-subline { letter-spacing: .15em; }
+
+@media (max-width: 980px) {
+  .site-shell.patriots-page main .pats-hero h1 {
+    white-space: normal;
+    text-wrap: balance;
+    font-size: var(--editorial-title);
   }
+}
+@media (max-width: 760px) {
+  :root {
+    --editorial-title: clamp(2.25rem, 8.5vw, 3.65rem);
+    --editorial-heading: clamp(1.85rem, 7vw, 2.7rem);
+    --editorial-subhead: clamp(1.3rem, 5vw, 1.8rem);
+  }
+  body.site-shell::after { background-size: 1050px auto; }
+  .site-shell :is(.classifieds-page, .editorial-about) .paper-nameplate > a {
+    font-size: clamp(2.4rem, 11vw, 4.6rem);
+  }
+  .site-shell .site-header .brand-name { font-size: 1.05rem; }
+  .site-shell .site-nav a { font-size: .69rem; letter-spacing: .05em; }
+  .site-shell :is(.pats-metrics strong, .slow-metrics-grid strong, .slow-insight-number) {
+    font-size: clamp(2rem, 8.3vw, 3.3rem);
+  }
+}
+@media (max-width: 360px) {
+  .site-shell :is(.classifieds-page, .editorial-about) .paper-nameplate > a {
+    font-size: clamp(1.9rem, 10.8vw, 2.4rem);
+  }
+  .site-shell .site-nav a { padding-inline: .35rem; }
 }
