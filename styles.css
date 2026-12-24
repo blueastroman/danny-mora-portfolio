@@ -2662,6 +2662,7 @@ span.work-index-action {
   border-bottom: 1px solid currentColor;
 }
 .classified-action > span { margin-left: .25rem; }
+.classifieds-listings { display: grid; align-content: start; gap: .65rem; min-width: 0; }
 .classified-listing { border: 1px solid var(--ink); }
 .classified-listing > a { padding: .75rem; display: flow-root; }
 .classified-listing h3 { font-size: clamp(1.38rem, 2vw, 1.95rem); }
