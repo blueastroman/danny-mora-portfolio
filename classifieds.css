@@ -1,0 +1,141 @@
+/* Display advertising, inspired by a printed classifieds sheet. */
+.classifieds-columns {
+  --display-ink: #223b51;
+  align-items: start;
+}
+.classifieds-column {
+  display: flex;
+  flex-direction: column;
+}
+.classified-display { flex: none; }
+.classified-display h3 { min-height: 0; }
+.classified-ad > a { height: auto; }
+.classifieds-listings { gap: .65rem; }
+
+/* Dirk: the traditional, typeset display advertisement. */
+#dirk-partnership {
+  border: 4px double var(--display-ink);
+  color: var(--display-ink);
+  background: #faf9f5;
+}
+#dirk-partnership > a { text-align: center; padding: .7rem; }
+#dirk-partnership .classified-meta {
+  border-bottom: 1px solid currentColor;
+  padding-bottom: .35rem;
+  color: inherit;
+  letter-spacing: .1em;
+}
+#dirk-partnership h3 {
+  line-height: .98;
+  margin: .4rem 0 .65rem;
+}
+#dirk-partnership .classified-name {
+  display: block;
+  font-weight: 700;
+  font-size: clamp(1.65rem, 2.9vw, 2.75rem);
+  text-transform: uppercase;
+  letter-spacing: -.045em;
+}
+#dirk-partnership .classified-subline {
+  display: block;
+  margin-top: .28rem;
+  font-size: .49em;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: .25em;
+}
+#dirk-partnership .classified-photo {
+  aspect-ratio: 2.12 / 1;
+  border: 1px solid currentColor;
+}
+#dirk-partnership .classified-copy { color: var(--ink); }
+#dirk-partnership .classified-action { align-self: center; }
+
+/* Slowing Down: a reversed-ink, photographic display ad. */
+#art-of-slowing-down {
+  border: 1px solid var(--display-ink);
+  background: var(--display-ink);
+  color: #fffdf7;
+}
+#art-of-slowing-down > a { padding: .8rem; }
+#art-of-slowing-down > a:hover,
+#art-of-slowing-down > a:focus-visible {
+  background: #2b4860;
+}
+#art-of-slowing-down .classified-meta {
+  color: #e4e8e8;
+  letter-spacing: .1em;
+}
+#art-of-slowing-down .editorial-star-target::after { color: #f1d699; }
+#art-of-slowing-down h3 {
+  font: italic 400 clamp(1.7rem, 2.7vw, 2.5rem)/1.02 var(--font-display);
+  color: inherit;
+  margin-bottom: .6rem;
+}
+#art-of-slowing-down .classified-photo {
+  aspect-ratio: 2.3 / 1;
+  border: 1px solid rgba(255,255,255,.75);
+}
+#art-of-slowing-down .classified-copy { margin-bottom: .5rem; }
+#art-of-slowing-down .classified-result {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .28rem .7rem;
+  padding-block: .45rem;
+  border-block: 1px solid rgba(255,255,255,.45);
+  margin: .2rem 0 .65rem;
+}
+#art-of-slowing-down .classified-result strong {
+  font: 700 clamp(1.6rem, 3.2vw, 2.65rem)/1 var(--font-display);
+  --editorial-marker: rgba(243,211,98,.23);
+}
+#art-of-slowing-down .classified-result > span {
+  font: 400 .68rem/1.2 var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+#art-of-slowing-down .classified-action { color: #fffdf7; }
+
+/* Patriots: a bolder sports listing, with a left-hand photograph. */
+#patriots {
+  border: 1px solid var(--display-ink);
+  border-top: 4px solid var(--display-ink);
+  border-bottom: 3px double var(--display-ink);
+}
+#patriots .classified-meta { color: var(--display-ink); }
+#patriots h3 {
+  color: var(--display-ink);
+  font-family: var(--font-sans);
+  font-weight: 900;
+  font-size: clamp(1.25rem, 2.15vw, 2rem);
+  line-height: .95;
+  text-transform: uppercase;
+  letter-spacing: -.055em;
+  margin-block: .25rem .65rem;
+}
+#patriots h3 > span { display: block; font-size: .63em; letter-spacing: .03em; margin-bottom: .12rem; }
+#patriots .classified-inset {
+  float: left;
+  width: 38%;
+  aspect-ratio: 1 / 1;
+  margin: .03rem .65rem .25rem 0;
+}
+#patriots .classified-action { clear: both; }
+
+/* Archive listings remain quieter and single ruled. */
+#film,
+#creator-program,
+#disney { border: 1px solid var(--ink); }
+#film h3 { font-weight: 700; }
+#film .classified-photo { aspect-ratio: 2.7 / 1; }
+#creator-program h3, #disney h3 { font-weight: 700; }
+@media (min-width: 761px) {
+  .classifieds-columns { grid-template-rows: auto; }
+  .classifieds-column { grid-row: auto; grid-template-rows: none; }
+}
+@media (max-width: 760px) {
+  #dirk-partnership .classified-name { font-size: clamp(1.65rem, 7.5vw, 2.65rem); }
+  #art-of-slowing-down h3 { font-size: 2.1rem; }
+  #patriots h3 { font-size: 1.85rem; }
+}

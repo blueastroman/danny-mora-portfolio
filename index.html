@@ -8,8 +8,10 @@
       name="description"
       content="Daniel Mora is a marketing manager and filmmaker who brings a director's instinct to creator programs, brand strategy, and campaign work at Lufthansa."
     >
-    <link rel="stylesheet" href="styles.css">
-    <script src="script.js?v=20261223-home" defer></script>
+    <link rel="stylesheet" href="styles.css?v=featured-carousel-v2">
+    <link rel="stylesheet" href="editorial.css?v=newsprint1">
+    <script src="script.js?v=featured-carousel-v2" defer></script>
+    <script src="editorial.js?v=draft3" defer></script>
   </head>
   <body class="site-shell home-page">
     <main class="page-main newspaper-home" id="main">
@@ -40,21 +42,58 @@
           </figure>
         </section>
 
-        <section class="frontpage-feature" aria-labelledby="featured-title">
+        <section class="frontpage-feature" aria-labelledby="featured-title" data-feature-carousel>
           <div class="paper-section-heading">
-            <h2 id="featured-title">Featured campaign: Dirk Nowitzki Brand Ambassador</h2>
-          </div>
-          <article class="frontpage-feature-story">
-            <a class="paper-story-photo frontpage-feature-photo" href="dirk.html" tabindex="-1" aria-hidden="true">
-              <img src="assets/dirk/dirk-bed.jpg" alt="" loading="eager">
-            </a>
-            <div class="frontpage-feature-copy">
-              <p class="paper-dateline" data-cms="lead_kicker">Partnership since 2024</p>
-              <h3 class="paper-lead-headline"><a href="dirk.html"><span data-cms="lead_headline_1">He’s 7 feet tall.</span><br><em data-cms="lead_headline_2">The bed is 7 feet 2.</em></a></h3>
-              <p class="paper-story-deck" data-cms="lead_deck">A 2024 call from Dirk Nowitzki’s team led to an ongoing global ambassador partnership built around the Lufthansa Allegris extra-long bed.</p>
-              <a class="press-link" href="dirk.html">Read the case study <span aria-hidden="true">↗</span></a>
+            <h2 id="featured-title">Featured campaigns</h2>
+            <div class="feature-controls" hidden aria-label="Featured campaign navigation">
+              <button type="button" data-feature-prev aria-label="Previous campaign">←</button>
+              <span class="feature-counter" aria-hidden="true">1 / 3</span>
+              <button type="button" data-feature-next aria-label="Next campaign">→</button>
             </div>
-          </article>
+          </div>
+          <div class="feature-slides" id="featured-campaigns">
+            <article class="frontpage-feature-story" data-feature-slide aria-label="Dirk Nowitzki Brand Ambassador">
+              <a class="paper-story-photo frontpage-feature-photo" href="dirk.html" tabindex="-1" aria-hidden="true">
+                <img src="assets/dirk/dirk-bed.jpg" alt="" loading="eager">
+              </a>
+              <div class="frontpage-feature-copy">
+                <p class="feature-campaign-name">Dirk Nowitzki Brand Ambassador</p>
+                <p class="paper-dateline" data-cms="lead_kicker">Partnership since 2024</p>
+                <h3 class="paper-lead-headline"><a href="dirk.html"><span data-cms="lead_headline_1">He’s 7 feet tall.</span><br><em class="editorial-highlight" data-cms="lead_headline_2">The bed is 7 feet 2.</em></a></h3>
+                <p class="paper-story-deck" data-cms="lead_deck">A 2024 call from Dirk Nowitzki’s team led to an ongoing global ambassador partnership built around the Lufthansa Allegris extra-long bed.</p>
+                <a class="press-link" href="dirk.html">Read the case study <span aria-hidden="true">↗</span></a>
+                <aside class="editorial-note" hidden><p></p></aside>
+              </div>
+            </article>
+            <article class="frontpage-feature-story" data-feature-slide aria-label="New England Patriots">
+              <a class="paper-story-photo frontpage-feature-photo feature-photo-patriots" href="patriots.html" tabindex="-1" aria-hidden="true">
+                <img src="assets/patriots/lh-patriots-016.webp" alt="" loading="eager">
+              </a>
+              <div class="frontpage-feature-copy">
+                <p class="feature-campaign-name">New England Patriots</p>
+                <p class="paper-dateline" data-cms="patriots_kicker">Sports partnership · Since 2023</p>
+                <h3 class="paper-lead-headline"><a href="patriots.html"><span data-cms="patriots_headline_1">New England,</span><br><em class="editorial-highlight" data-cms="patriots_headline_2">meet Germany.</em></a></h3>
+                <p class="paper-story-deck" data-cms="patriots_deck">In its fourth year, the ongoing Patriots partnership expanded to a full-team charter and fan campaign for the 2026 NFL Munich Game.</p>
+                <a class="press-link" href="patriots.html">Read the case study <span aria-hidden="true">↗</span></a>
+              </div>
+            </article>
+            <article class="frontpage-feature-story" data-feature-slide aria-label="The Art of Slowing Down">
+              <a class="paper-story-photo frontpage-feature-photo feature-photo-slow" href="art-of-slowing-down.html" tabindex="-1" aria-hidden="true">
+                <img src="assets/slowing-down/campaign-stills.png" alt="" loading="eager">
+              </a>
+              <div class="frontpage-feature-copy">
+                <p class="feature-campaign-name">Lufthansa Allegris Business Class</p>
+                <p class="paper-dateline" data-cms="creator_kicker">Creator campaign · 2026</p>
+                <h3 class="paper-lead-headline"><a href="art-of-slowing-down.html" data-cms="creator_headline">The Art of Slowing Down</a></h3>
+                <p class="paper-story-deck" data-cms="creator_deck">Three creators explore intentional travel through Lufthansa Allegris, generating 8.3 million impressions across the campaign.</p>
+                <a class="press-link" href="art-of-slowing-down.html">Read the case study <span aria-hidden="true">↗</span></a>
+              </div>
+            </article>
+          </div>
+          <p class="feature-announcement" aria-live="polite" aria-atomic="true"></p>
+          <div class="feature-footer">
+            <a class="press-link" href="work.html">View all case studies <span aria-hidden="true">↗</span></a>
+          </div>
         </section>
       </div>
     </main>

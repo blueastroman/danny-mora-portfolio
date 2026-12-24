@@ -2817,3 +2817,96 @@ span.work-index-action {
 @media (max-width: 360px) {
   .editorial-about .paper-nameplate > a { font-size: clamp(1.9rem, 10.8vw, 2.4rem); }
 }
+
+/* Featured campaigns: one editorial lead story at a time. */
+.feature-controls[hidden] { display: none; }
+.feature-controls {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  flex: 0 0 auto;
+}
+.feature-controls button {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  font: 400 1.35rem/1 var(--font-display);
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease;
+}
+.feature-controls button:hover,
+.feature-controls button:focus-visible { background: var(--ink); color: var(--paper); }
+.feature-counter { min-width: 2.5rem; text-align: center; font-size: .75rem; font-variant-numeric: tabular-nums; }
+.frontpage-feature .paper-section-heading { align-items: center; }
+.feature-campaign-name {
+  margin: 0 0 .25rem;
+  font: 400 .92rem/1.3 var(--font-display);
+}
+.feature-slides.is-carousel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  touch-action: pan-y pinch-zoom;
+}
+.feature-slides.is-carousel > .frontpage-feature-story {
+  grid-area: 1 / 1;
+  min-width: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.feature-slides.is-carousel > .frontpage-feature-story.is-active {
+  visibility: visible;
+  pointer-events: auto;
+  animation: feature-reveal .28s ease-out both;
+}
+@keyframes feature-reveal {
+  from { opacity: 0; transform: translateX(var(--feature-enter, 10px)); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.feature-photo-patriots img { object-position: center 43%; }
+.feature-photo-slow img { object-position: center; }
+.feature-footer {
+  display: flex;
+  justify-content: flex-end;
+  border-top: 1px solid var(--line);
+  margin-top: 1.2rem;
+  padding-top: .85rem;
+}
+.feature-footer .press-link {
+  display: inline-flex; align-items: center; justify-content: space-between; gap: 1.2rem;
+  margin: 0; padding: .65rem 1rem; min-height: 44px; border: 1px solid var(--ink);
+  text-decoration: none; font-weight: 500; color: var(--ink);
+}
+.feature-footer .press-link:hover, .feature-footer .press-link:focus-visible {
+  color: var(--paper); background: var(--ink);
+}
+.feature-announcement {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+@media (max-width: 760px) {
+  .frontpage-feature .paper-section-heading { gap: .5rem; }
+  .frontpage-feature .paper-section-heading h2 { font-size: clamp(1.25rem, 5vw, 1.8rem); }
+  .feature-controls { gap: .3rem; }
+  .feature-controls button { width: 44px; height: 44px; }
+  .feature-counter { min-width: 2rem; }
+  .frontpage-feature-story { align-content: start; }
+  .frontpage-feature-copy .feature-campaign-name { grid-row: 1; margin: 0; }
+  .frontpage-feature-copy .paper-dateline { grid-row: 2; }
+  .frontpage-feature-copy .paper-lead-headline { grid-row: 3; }
+  .frontpage-feature-photo { grid-row: 4; }
+  .frontpage-feature-copy .paper-story-deck { grid-row: 5; }
+  .frontpage-feature-copy .press-link { grid-row: 6; }
+  .feature-slides .frontpage-feature-copy .editorial-note { grid-row: 7; }
+  .feature-footer { justify-content: flex-start; }
+  .feature-footer .press-link { width: 100%; }
+  .feature-photo-patriots img { object-position: center 43%; }
+  .feature-photo-slow img { object-position: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .feature-slides.is-carousel > .frontpage-feature-story.is-active { animation: none; }
+}

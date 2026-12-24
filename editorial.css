@@ -1,0 +1,195 @@
+/* Draft newspaper annotations. Remove this stylesheet and editorial.js to disable motion. */
+@import url("https://fonts.googleapis.com/css2?family=Kalam:wght@400&display=swap");
+
+:root {
+  --editorial-red: #a1372c;
+  --editorial-marker: rgba(244, 211, 77, .52);
+}
+
+/* A continuous pen stroke, drawn clockwise from a single starting point. */
+.editorial-circle {
+  position: relative;
+  isolation: isolate;
+}
+.editorial-circle .editorial-ink-loop {
+  position: absolute;
+  inset: -8px -10px;
+  width: calc(100% + 20px);
+  height: calc(100% + 16px);
+  overflow: visible;
+  pointer-events: none;
+  color: var(--editorial-red);
+}
+.editorial-ink-loop path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  transition: opacity .12s ease;
+}
+.editorial-circle:hover .editorial-ink-loop path,
+.editorial-circle:focus-visible .editorial-ink-loop path {
+  opacity: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset .30s cubic-bezier(.28,.08,.60,1);
+}
+
+/* Proofreader's brackets sit outside nav text without shifting the menu. */
+.editorial-bracket { position: relative; }
+.editorial-bracket::before,
+.editorial-bracket::after {
+  content: "";
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  width: 7px;
+  border-block: 1.6px solid var(--editorial-red);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform .16s ease, opacity .16s ease;
+}
+.editorial-bracket::before {
+  left: -8px;
+  border-left: 1.6px solid var(--editorial-red);
+  transform: translateX(-4px) rotate(-4deg);
+}
+.editorial-bracket::after {
+  right: -8px;
+  border-right: 1.6px solid var(--editorial-red);
+  transform: translateX(4px) rotate(4deg);
+}
+.editorial-bracket:hover::before,
+.editorial-bracket:hover::after,
+.editorial-bracket:focus-visible::before,
+.editorial-bracket:focus-visible::after {
+  opacity: 1;
+  transform: translateX(0) rotate(0);
+}
+
+/* The translucent marker animates behind actual text, not the entire card. */
+.editorial-highlight {
+  background-image: linear-gradient(178deg, transparent 12%, var(--editorial-marker) 13%, var(--editorial-marker) 81%, transparent 83%);
+  background-repeat: no-repeat;
+  background-position: left 90%;
+  background-size: 0% 65%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size .36s cubic-bezier(.15,.75,.25,1);
+}
+.editorial-highlight:hover,
+.editorial-highlight.is-near,
+a:focus-visible .editorial-highlight {
+  background-size: 100% 65%;
+}
+.slow-metrics .editorial-highlight,
+.pats-metrics .editorial-highlight {
+  --editorial-marker: rgba(227, 186, 54, .22);
+  width: fit-content;
+}
+
+/* A small pencil asterisk marks only featured projects. */
+.editorial-star-target { position: relative; }
+.editorial-star-target::after {
+  content: "✳";
+  position: absolute;
+  right: .1rem;
+  top: -.15rem;
+  font: 400 1.4rem/1 "Kalam", "Bradley Hand", cursive;
+  color: var(--editorial-red);
+  transform: rotate(-22deg) scale(.65);
+  opacity: .24;
+  pointer-events: none;
+  transition: opacity .22s ease, transform .22s ease;
+}
+.editorial-star-target:hover::after,
+.editorial-star-target.is-near::after,
+.editorial-star-target:focus-within::after,
+.classified-ad:hover .editorial-star-target::after,
+.classified-ad:focus-within .editorial-star-target::after {
+  opacity: 1;
+  transform: rotate(-10deg) scale(1.1);
+}
+.classified-meta.editorial-star-target { padding-right: 1.7rem; }
+.paper-section-heading.editorial-star-target { padding-right: 2rem; }
+
+/* Personal commentary: a small piece of paper, in document flow. */
+.editorial-note {
+  display: block;
+  position: relative;
+  max-width: 25rem;
+  margin: 1.2rem 0 .2rem .15rem;
+  padding: .65rem .95rem .6rem;
+  background: #f6edc8;
+  color: #433d2c;
+  border: 1px solid #e8dca8;
+  box-shadow: 1px 3px 5px rgba(41,30,13,.12);
+  transform: rotate(-1.2deg);
+  transition: transform .2s ease, box-shadow .2s ease;
+  font: 400 1.06rem/1.35 "Kalam", "Bradley Hand", "Segoe Print", cursive;
+}
+.editorial-note[hidden] { display: none; }
+.editorial-note::before {
+  content: "";
+  position: absolute;
+  width: 3.4rem;
+  height: .7rem;
+  top: -.4rem;
+  left: calc(50% - 1.7rem);
+  background: rgba(222, 211, 171, .58);
+  transform: rotate(3deg);
+  pointer-events: none;
+}
+.editorial-note:hover,
+.editorial-note.is-near {
+  transform: rotate(0);
+  box-shadow: 2px 5px 9px rgba(41,30,13,.16);
+}
+.editorial-note small {
+  display: block;
+  margin-bottom: .18rem;
+  font: 400 .68rem/1.2 var(--font-sans);
+  color: #786b45;
+}
+.editorial-note p { margin: 0; font: inherit; color: inherit; }
+
+@media (max-width: 760px) {
+  .frontpage-feature-copy .editorial-note { grid-row: 6; }
+  .frontpage-links .editorial-circle .editorial-ink-loop { inset: -5px -4px; width: calc(100% + 8px); height: calc(100% + 10px); }
+  .editorial-note { margin-top: .65rem; max-width: min(100%, 25rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .editorial-circle:hover .editorial-ink-loop path,
+  .editorial-circle:focus-visible .editorial-ink-loop path,
+  .editorial-ink-loop path, .editorial-bracket::before, .editorial-bracket::after,
+  .editorial-highlight, .editorial-star-target::after, .editorial-note {
+    transition: none;
+  }
+}
+
+/* Real newsprint fibers across the newspaper pages, including the printed ads.
+   Multiply keeps the typography sharp and doesn't intercept any interactions. */
+:is(.home-page, .work-page, .about-page) {
+  position: relative;
+  isolation: isolate;
+}
+:is(.home-page, .work-page, .about-page)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  background: url("assets/textures/paper-texture.jpg") repeat 0 0 / 1450px auto;
+  filter: grayscale(.55);
+  mix-blend-mode: multiply;
+  opacity: .47;
+}
+@media (max-width: 760px) {
+  :is(.home-page, .work-page, .about-page)::after {
+    background-size: 1050px auto;
+  }
+}
